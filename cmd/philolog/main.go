@@ -2,9 +2,7 @@ package main
 
 import (
 	"log"
-	"maps"
 	"os"
-	"slices"
 	"unicode/utf8"
 
 	"farthergate.com/philolog"
@@ -17,14 +15,6 @@ func ColorAwareWidth(s string) int {
 	return utf8.RuneCountInString(stripansi.Strip(s))
 }
 
-func CmpBig(a, b uint64) int {
-	if a > b {
-		return -1
-	} else {
-		return 1
-	}
-}
-
 func main() {
 	langs, err := philolog.GetLanguages(os.Args[1])
 	if err != nil {
@@ -35,8 +25,7 @@ func main() {
 		WithHeaderFormatter(color.New(color.Bold, color.Underline).SprintfFunc()).
 		WithWidthFunc(ColorAwareWidth)
 
-	sorted := slices.Collect(maps.Keys(langs))
-	slices.SortFunc(sorted, func(a, b string) int { return CmpBig(langs[a].Bytes, langs[b].Bytes) })
+	sorted := philolog.SortedLanguages(langs)
 
 	for _, lang := range sorted {
 		stats := langs[lang]
