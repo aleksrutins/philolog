@@ -66,6 +66,7 @@ var Extensions = map[string]string{
 	"htm":      "HTML",
 	"ini":      "INI",
 	"java":     "Java",
+	"just":     "Justfile",
 	"js":       "JavaScript",
 	"jsx":      "JavaScript",
 	"mjs":      "JavaScript",
