@@ -23,6 +23,11 @@ var (
 		"Cargo.lock",
 
 		"lake-manifest.json",
+
+		"Doxyfile",
+		"DoxygenLayout.xml",
+
+		"inkblot.yml",
 	}
 )
 

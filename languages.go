@@ -45,6 +45,8 @@ func GetLanguages(dir string) (map[string]*LanguageStats, error) {
 			return nil
 		}
 
+		lang = heuristics.CheckType(f, lang)
+
 		if _, ok := result[lang]; !ok {
 			result[lang] = &LanguageStats{Color: LanguageColors[lang]}
 		}
