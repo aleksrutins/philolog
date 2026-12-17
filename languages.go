@@ -3,6 +3,7 @@ package philolog
 import (
 	"strings"
 
+	"farthergate.com/philolog/heuristics"
 	git "github.com/msuozzo/go-git2"
 )
 
@@ -31,6 +32,10 @@ func GetLanguages(dir string) (map[string]*LanguageStats, error) {
 	result := make(map[string]*LanguageStats)
 
 	err = tree.Files().ForEach(func(f *git.File) error {
+		if heuristics.ShouldIgnore(f.Name) {
+			return nil
+		}
+
 		dot := strings.LastIndex(f.Name, ".")
 		if dot < 0 {
 			return nil

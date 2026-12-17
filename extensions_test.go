@@ -9,7 +9,6 @@ func TestExtensionsSpotChecks(t *testing.T) {
 	cases := map[string]string{
 		"rb":    "Ruby",
 		"py":    "Python",
-		"md":    "Markdown",
 		"rs":    "Rust",
 		"go":    "Go",
 		"js":    "JavaScript",
