@@ -42,6 +42,7 @@ var LanguageColors = map[string]color.RGBA{
 	"Julia":        color.RGBA{R: 0xa2, G: 0x70, B: 0xba, A: 0xFF},
 	"Justfile":     color.RGBA{55, 77, 84, 0xFF},
 	"Kotlin":       color.RGBA{R: 0xA9, G: 0x7B, B: 0xFF, A: 0xFF},
+	"Lean":         color.RGBA{56, 110, 224, 0xFF},
 	"Less":         color.RGBA{R: 0x1d, G: 0x36, B: 0x5d, A: 0xFF},
 	"Lua":          color.RGBA{R: 0x00, G: 0x00, B: 0x80, A: 0xFF},
 	// "Markdown":      color.RGBA{R: 0x08, G: 0x3f, B: 0xa1, A: 0xFF},

@@ -75,6 +75,7 @@ var Extensions = map[string]string{
 	"jl":      "Julia",
 	"kt":      "Kotlin",
 	"kts":     "Kotlin",
+	"lean":    "Lean",
 	"less":    "Less",
 	"cl":      "Common Lisp",
 	"lisp":    "Common Lisp",

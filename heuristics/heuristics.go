@@ -18,8 +18,11 @@ var (
 		"pnpm-lock.yaml",
 		"bun.lock",
 		"bun.lockb",
+
 		"Cargo.toml",
 		"Cargo.lock",
+
+		"lake-manifest.json",
 	}
 )
 
