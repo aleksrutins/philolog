@@ -10,6 +10,7 @@ var LanguageColors = map[string]color.RGBA{
 	"Assembly":     color.RGBA{R: 0x6E, G: 0x4C, B: 0x13, A: 0xFF},
 	"Awk":          color.RGBA{R: 0xc3, G: 0x0e, B: 0x9b, A: 0xFF},
 	"Batchfile":    color.RGBA{R: 0xC1, G: 0xF1, B: 0x2E, A: 0xFF},
+	"Blood":        color.RGBA{R: 220, G: 31, B: 58, A: 0xFF},
 	"C":            color.RGBA{R: 0x55, G: 0x55, B: 0x55, A: 0xFF},
 	"C#":           color.RGBA{R: 0x73, G: 0x55, B: 0xdd, A: 0xFF},
 	"C++":          color.RGBA{R: 0xf3, G: 0x4b, B: 0x7d, A: 0xFF},

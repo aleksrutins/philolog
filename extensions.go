@@ -12,6 +12,7 @@ var Extensions = map[string]string{
 	"awk":     "Awk",
 	"bat":     "Batchfile",
 	"cmd":     "Batchfile",
+	"blood":   "Blood",
 	"c":       "C",
 	"h":       "C",
 	"cs":      "C#",
