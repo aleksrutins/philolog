@@ -21,6 +21,8 @@ func TestExtensionsSpotChecks(t *testing.T) {
 		"zon":   "Zig",
 		"sh":    "Shell",
 		"hs":    "Haskell",
+		"m":     "Objective-C", // ambiguous .m defaults to Objective-C
+		"mm":    "Objective-C++",
 		"ml":    "OCaml",
 		"proto": "Protocol Buffer",
 	}
@@ -35,9 +37,9 @@ func TestExtensionsSpotChecks(t *testing.T) {
 }
 
 func TestExtensionsUnmapped(t *testing.T) {
-	// Unknown extensions, deliberately unmapped ones (txt), and the
-	// ambiguous "m" must be absent. Keys never carry a leading dot.
-	for _, ext := range []string{"txt", "m", "nope-not-real", "", ".py", "PY"} {
+	// Unknown extensions and deliberately unmapped ones (txt) must be
+	// absent. Keys never carry a leading dot.
+	for _, ext := range []string{"txt", "nope-not-real", "", ".py", "PY"} {
 		if lang, ok := Extensions[ext]; ok {
 			t.Errorf("Extensions[%q] = %q, want unmapped", ext, lang)
 		}

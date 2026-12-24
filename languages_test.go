@@ -83,6 +83,35 @@ func TestGetLanguagesCountsByExtension(t *testing.T) {
 	}
 }
 
+func TestGetLanguagesAmbiguousExtensions(t *testing.T) {
+	cases := []struct {
+		name, file, contents, want string
+	}{
+		{"implementation", "Foo.m", "@implementation Foo\n@end\n", "Objective-C"},
+		{"C++ implementation", "Foo.mm", "@implementation Foo\n@end\n", "Objective-C++"},
+		{"header", "Foo.h", "@interface Foo : NSObject\n@end\n", "Objective-C"},
+		{"header with forward declaration", "Foo.h", "@class Bar;\n@interface Foo : NSObject\n@end\n", "Objective-C"},
+		{"MATLAB", "foo.m", "function y = foo(x)\ny = x;\nend\n", "MATLAB"},
+		{"uppercase extension", "FOO.H", "class Foo;\n", "C++"},
+		{"C++ header", "Foo.h", "class Bar;\n@interface Foo : NSObject\n@end\n", "Objective-C++"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			result, err := GetLanguages(makeRepo(t, map[string]string{c.file: c.contents}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, ok := result[c.want]
+			if !ok || len(result) != 1 {
+				t.Fatalf("result = %v, want only %q", result, c.want)
+			}
+			if got.Color != LanguageColors[c.want] {
+				t.Errorf("color = %v, want %v", got.Color, LanguageColors[c.want])
+			}
+		})
+	}
+}
+
 func TestGetLanguagesZeroByteOnly(t *testing.T) {
 	dir := makeRepo(t, map[string]string{
 		"empty.go": "",

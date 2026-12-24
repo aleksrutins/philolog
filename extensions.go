@@ -1,8 +1,8 @@
 package philolog
 
 // Extensions maps a file extension (no leading dot, lowercase) to the
-// language it counts toward. Ambiguous extensions with no clear winner
-// (e.g. "m") are omitted.
+// language it counts toward. Ambiguous extensions (e.g. "h" and "m") map
+// to a default, which the heuristics package refines using file contents.
 var Extensions = map[string]string{
 	"ada":     "Ada",
 	"adb":     "Ada",
@@ -85,6 +85,9 @@ var Extensions = map[string]string{
 	// "md":       "Markdown",
 	// "markdown": "Markdown",
 	"nix":     "Nix",
+	"matlab":  "MATLAB",
+	"m":       "Objective-C",
+	"mm":      "Objective-C++",
 	"ml":      "OCaml",
 	"mli":     "OCaml",
 	"pas":     "Pascal",

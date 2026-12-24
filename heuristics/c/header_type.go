@@ -1,42 +1,18 @@
 package c
 
-import (
-	"strings"
+// headerType determines the language of a .h file.
+func headerType(src string) string {
+	code := stripNonCode(src)
+	cpp, objc := hasCpp(code), hasObjC(code)
 
-	"github.com/msuozzo/go-git2"
-)
-
-func hasCpp(f string) bool {
-	return strings.Contains(f, "class") || strings.Contains(f, "template") || strings.Contains(f, "::")
-}
-
-func hasObjC(f string) bool {
-	return strings.Contains(f, "@interface")
-}
-
-func getHeaderType(f *git2.File, likelyType string) string {
-	if !strings.HasSuffix(f.Name, ".h") {
-		return likelyType
-	}
-
-	c, err := f.Contents()
-	if err != nil {
-		return likelyType
-	}
-
-	cpp := hasCpp(c)
-	objc := hasObjC(c)
-
-	if cpp {
-		if objc {
-			return "Objective-C++"
-		}
+	switch {
+	case cpp && objc:
+		return "Objective-C++"
+	case cpp:
 		return "C++"
-	}
-
-	if objc {
+	case objc:
 		return "Objective-C"
+	default:
+		return "C"
 	}
-
-	return likelyType
 }
